@@ -1,0 +1,199 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+import { motion } from "framer-motion";
+import { Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import SectionTitle from "./sectionTitle";
+import { contact, profile } from "../data/portfolio";
+
+const inView = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { delay, duration: 0.6, ease: "easeOut" },
+});
+
+const infos = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: contact.email,
+    href: contact.email && `mailto:${contact.email}`,
+  },
+  {
+    icon: Phone,
+    label: "Téléphone",
+    value: contact.phone,
+    href: contact.phone && `tel:${contact.phone.replace(/\s/g, "")}`,
+  },
+  { icon: MapPin, label: "Localisation", value: contact.location },
+].filter((info) => info.value);
+
+export default function Contact() {
+  return (
+    <section id="contact" className="w-full bg-[#111111] py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+        <SectionTitle
+          subtitle="Contact"
+          title={
+            <>
+              Travaillons ensemble<span className="text-accent-green">.</span>
+            </>
+          }
+        />
+
+        <div className="mt-16 grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          {/* Coordonnées */}
+          <div>
+            <motion.h3 {...inView()} className="text-2xl font-semibold text-white">
+              Discutons de votre projet
+            </motion.h3>
+            <motion.p {...inView(0.1)} className="mt-4 text-sm leading-7 text-white/60 sm:text-base">
+              {contact.intro}
+            </motion.p>
+
+            <div className="mt-8 space-y-4">
+              {infos.map((info, i) => {
+                const Icon = info.icon;
+                const Wrapper = info.href ? "a" : "div";
+                return (
+                  <motion.div key={info.label} {...inView(0.15 + i * 0.08)}>
+                    <Wrapper
+                      {...(info.href ? { href: info.href } : {})}
+                      className="group flex items-center gap-4 bg-[#1a1a1a] p-5 transition-colors hover:bg-[#1f1f1f]"
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-accent-green/10 text-accent-green transition-colors group-hover:bg-accent-green group-hover:text-white">
+                        <Icon size={20} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs uppercase tracking-widest text-white/40">
+                          {info.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-sm font-medium text-white sm:text-base">
+                          {info.value}
+                        </span>
+                      </span>
+                    </Wrapper>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Formulaire */}
+          <motion.div {...inView(0.2)}>
+            <ContactForm />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Formulaire ---------- */
+
+const fieldClass =
+  "w-full border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-accent-green";
+
+function ContactForm() {
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    // Sans clé Web3Forms : on ouvre la messagerie du visiteur avec le message prérempli.
+    if (!contact.web3formsKey) {
+      const subject = encodeURIComponent(data.subject || `Message de ${data.name}`);
+      const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
+      window.location.assign(`mailto:${contact.email}?subject=${subject}&body=${body}`);
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: contact.web3formsKey,
+          from_name: `Portfolio ${profile.firstName}`,
+          ...data,
+          subject: data.subject || `Nouveau message de ${data.name}`,
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      toast.success("Merci ! Votre message a bien été envoyé.", {
+        description: "Je vous répondrai dans les plus brefs délais.",
+      });
+      form.reset();
+    } catch {
+      toast.error("Une erreur est survenue.", {
+        description: "Réessayez ou écrivez-moi directement par email.",
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-[#161616] p-6 sm:p-10">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Nom complet" htmlFor="name">
+          <input id="name" name="name" required placeholder="Votre nom" className={fieldClass} />
+        </Field>
+        <Field label="Email" htmlFor="email">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            placeholder="vous@exemple.com"
+            className={fieldClass}
+          />
+        </Field>
+      </div>
+
+      <Field label="Sujet" htmlFor="subject" className="mt-5">
+        <input id="subject" name="subject" placeholder="Objet de votre message" className={fieldClass} />
+      </Field>
+
+      <Field label="Message" htmlFor="message" className="mt-5">
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={6}
+          placeholder="Parlez-moi de votre projet…"
+          className={`${fieldClass} resize-none`}
+        />
+      </Field>
+
+      {/* Champ anti-spam invisible (Web3Forms) */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
+      <button
+        type="submit"
+        disabled={sending}
+        className="mt-8 inline-flex cursor-pointer items-center justify-center gap-2.5 bg-accent-green px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-accent-green-dark disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
+        {sending ? "Envoi en cours…" : "Envoyer le message"}
+      </button>
+    </form>
+  );
+}
+
+function Field({ label, htmlFor, className = "", children }) {
+  return (
+    <div className={className}>
+      <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-white/80">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
