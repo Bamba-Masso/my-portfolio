@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import SectionTitle from "./sectionTitle";
+import { LinkedInIcon, WhatsAppIcon } from "./brandIcons";
 import { contact, profile } from "../data/portfolio";
 
 const inView = (delay = 0) => ({
@@ -27,8 +28,23 @@ const infos = [
     value: contact.phone,
     href: contact.phone && `tel:${contact.phone.replace(/\s/g, "")}`,
   },
+  {
+    icon: LinkedInIcon,
+    label: "LinkedIn",
+    // Affiche "linkedin.com/in/ton-profil" plutôt que le lien complet
+    value: contact.linkedin?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""),
+    href: contact.linkedin,
+    external: true,
+  },
   { icon: MapPin, label: "Localisation", value: contact.location },
 ].filter((info) => info.value);
+
+// Lien wa.me : numéro en chiffres uniquement (avec indicatif) + message prérempli
+const whatsappUrl =
+  contact.whatsapp &&
+  `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    contact.whatsappMessage ?? ""
+  )}`;
 
 export default function Contact() {
   return (
@@ -61,6 +77,7 @@ export default function Contact() {
                   <motion.div key={info.label} {...inView(0.15 + i * 0.08)}>
                     <Wrapper
                       {...(info.href ? { href: info.href } : {})}
+                      {...(info.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-4 bg-[#1a1a1a] p-5 transition-colors hover:bg-[#1f1f1f]"
                     >
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-accent-green/10 text-accent-green transition-colors group-hover:bg-accent-green group-hover:text-white">
@@ -79,6 +96,19 @@ export default function Contact() {
                 );
               })}
             </div>
+
+            {whatsappUrl && (
+              <motion.a
+                {...inView(0.15 + infos.length * 0.08)}
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 flex w-full items-center justify-center gap-3 bg-[#25D366] px-6 py-4 text-sm font-semibold text-[#0b2e1a] transition-colors hover:bg-[#1ebe5b]"
+              >
+                <WhatsAppIcon size={22} />
+                Discuter sur WhatsApp
+              </motion.a>
+            )}
           </div>
 
           {/* Formulaire */}

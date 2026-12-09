@@ -248,6 +248,12 @@ export const contact = {
   email: "mansogbe.bamba@epitech.eu",
   phone: "+225 05 54 21 99 29",
   location: "Abidjan, Côte d'Ivoire",
+  // Lien complet de ton profil LinkedIn (la carte s'affiche dès que le lien est rempli)
+  linkedin: "https://www.linkedin.com/in/masso-bamba-301a25303",
+  // Numéro WhatsApp avec l'indicatif du pays (vérifie que c'est bien le bon numéro)
+  whatsapp: "+225 05 54 21 99 29",
+  // Message prérempli quand un visiteur ouvre la discussion
+  whatsappMessage: "Bonjour Bamba, j'ai vu votre portfolio et j'aimerais échanger avec vous.",
   // Clé Web3Forms (gratuite) pour recevoir les messages directement par email : https://web3forms.com
   // Tant qu'elle est vide, le formulaire ouvre la messagerie du visiteur avec le message prérempli.
   web3formsKey: "d56f41c4-a952-4af9-a179-1e111a6ccd9b",

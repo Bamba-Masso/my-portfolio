@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { LinkedInIcon, WhatsAppIcon } from "./brandIcons";
 import { contact, navLinks, profile } from "../data/portfolio";
 
 // Avec Cache Components, new Date() doit être lu dans une fonction mise en cache.
@@ -19,6 +20,22 @@ export default async function Footer() {
       icon: Phone,
       value: contact.phone,
       href: contact.phone && `tel:${contact.phone.replace(/\s/g, "")}`,
+    },
+    {
+      icon: WhatsAppIcon,
+      value: contact.whatsapp && "Discuter sur WhatsApp",
+      href:
+        contact.whatsapp &&
+        `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+          contact.whatsappMessage ?? ""
+        )}`,
+      external: true,
+    },
+    {
+      icon: LinkedInIcon,
+      value: contact.linkedin && "LinkedIn",
+      href: contact.linkedin,
+      external: true,
     },
     { icon: MapPin, value: contact.location },
   ].filter((info) => info.value);
@@ -63,7 +80,7 @@ export default async function Footer() {
           <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Contact</h3>
           <span className="mt-3 block h-0.5 w-8 bg-accent-green" />
           <ul className="mt-6 space-y-4">
-            {infos.map(({ icon: Icon, value, href }) => {
+            {infos.map(({ icon: Icon, value, href, external }) => {
               const content = (
                 <>
                   <Icon size={16} className="shrink-0 text-accent-green" />
@@ -75,6 +92,7 @@ export default async function Footer() {
                   {href ? (
                     <a
                       href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="flex items-center gap-3 text-sm text-white/55 transition-colors hover:text-white"
                     >
                       {content}
