@@ -3,7 +3,7 @@
 export const profile = {
   firstName: "Bamba",
   lastName: "Goubô Mansogbê",
-  role: ["Développeuse fullstack junior",  ],
+  role: ["Développeuse fullstack",],
   // Mets ton CV dans /public/medias/cv.pdf
   cv: "",
   // Ajoute ta photo dans /public/medias puis indique son chemin, ex : "/medias/profile.jpg"
@@ -25,13 +25,11 @@ export const navLinks = [
 export const about = {
   image: "/medias/apropos.png",
   paragraphs: [
-    "Développeuse fullstack junior, je me suis lancée dans le monde du développement il y a deux ans. Depuis, j'ai eu l'occasion de mettre mes compétences en pratique lors d'une première expérience professionnelle, qui m'a permis de découvrir le travail en équipe et les exigences d'un vrai environnement de production.",
+    "Développeuse fullstack junior, je me suis lancée dans le monde du développement il y a  quelles années. Depuis, j'ai eu l'occasion de mettre mes compétences en pratique lors d'une première expérience professionnelle, qui m'a permis de découvrir le travail en équipe et les exigences d'un vrai environnement de production.",
     "Curieuse et motivée, je ne cesse d'apprendre et de me perfectionner. J'aime relever des défis techniques et transformer une idée en une application concrète, fiable et agréable à utiliser. Mon objectif : continuer à progresser dans des environnements stimulants et accompagner celles et ceux qui ont un projet web ou mobile.",
   ],
   // Les cartes sous le texte : ajoute, retire ou modifie librement (ex : Email, Téléphone, Ville)
   details: [
-    { label: "Nom", value: "Bamba Goubô Mansogbê" },
-    { label: "Expérience", value: "2 ans de développement" },
     { label: "Spécialité", value: "Fullstack · Web & Mobile" },
     { label: "Statut", value: "Ouverte aux opportunités" },
   ],
@@ -121,7 +119,7 @@ export const resume = {
             },
           ],
         },
-       
+
       ],
     },
     {
@@ -137,7 +135,7 @@ export const resume = {
             { name: "JavaScript", level: 60 },
             { name: "PHP", level: 85 },
             { name: "Python", level: 60 },
-            {name:'Dart',"level":40}
+            { name: 'Dart', "level": 40 }
           ],
         },
         {
@@ -183,10 +181,10 @@ export const resume = {
           title: "Certifications",
           items: [
             {
-              title:'Coding Acadely by epitech',
-              Place:'Epitech',
-              badge:'2025',
-              description:'Certification obtenue à l’issue de la validation du programme We.Code, une formation dispensée par la Coding Academy by Epitech.'
+              title: 'Coding Acadely by epitech',
+              Place: 'Epitech',
+              badge: '2025',
+              description: 'Certification obtenue à l’issue de la validation du programme We.Code, une formation dispensée par la Coding Academy by Epitech.'
             },
             {
               title: "Développement Fullstack",
@@ -206,7 +204,7 @@ export const resume = {
               badge: "2024",
               description: "Bases de la science des données et de l'analyse.",
             },
-            
+
           ],
         },
       ],
