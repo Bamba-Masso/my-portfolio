@@ -24,13 +24,13 @@ export default function Projects() {
   };
 
   return (
-    <section id="portfolio" className="w-full bg-[#111111] py-24">
+    <section id="portfolio" className="w-full bg-surface-alt py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <SectionTitle
           subtitle="Portfolio"
           title={
             <>
-              Mes Projets<span className="text-accent-green">.</span>
+              Mes Projets<span className="text-accent-rose">.</span>
             </>
           }
         />
@@ -64,7 +64,7 @@ function ProjectCard({ project, index, onOpen }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: 0.1 * index, duration: 0.6, ease: "easeOut" }}
-      className="group flex flex-col bg-[#1a1a1a]"
+      className="group flex flex-col border border-ink/8 bg-white shadow-sm shadow-ink/4 transition-shadow duration-300 hover:shadow-md hover:shadow-ink/8"
     >
       <button
         type="button"
@@ -74,23 +74,30 @@ function ProjectCard({ project, index, onOpen }) {
       >
         <Thumbnail project={project} />
         {/* Survol : bouton play */}
-        <span className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-green text-white transition-transform duration-300 group-hover:scale-110">
+        <span className="absolute inset-0 flex items-center justify-center bg-ink/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-green text-white shadow-md transition-transform duration-300 group-hover:scale-110">
             <Play size={20} fill="currentColor" className="ml-0.5" />
           </span>
         </span>
       </button>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-xs font-medium uppercase tracking-widest text-accent-green">
+        <span className="text-xs font-medium uppercase tracking-widest text-accent-rose-dark">
           {project.category}
         </span>
-        <h3 className="mt-2 text-lg font-semibold text-white">{project.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-white/55">{project.summary}</p>
+        <h3 className="mt-2 text-lg font-semibold text-ink">{project.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-ink-muted">{project.summary}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <span key={tech} className="bg-[#2b2b2b] px-2.5 py-1 text-xs text-white/70">
+          {project.technologies.map((tech, i) => (
+            <span
+              key={tech}
+              className={`px-2.5 py-1 text-xs font-medium ${
+                i % 2 === 0
+                  ? "bg-sage-soft text-accent-green"
+                  : "bg-rose-soft text-accent-rose-dark"
+              }`}
+            >
               {tech}
             </span>
           ))}
@@ -99,7 +106,7 @@ function ProjectCard({ project, index, onOpen }) {
         <button
           type="button"
           onClick={onOpen}
-          className="mt-6 inline-flex w-fit cursor-pointer items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-accent-green"
+          className="mt-6 inline-flex w-fit cursor-pointer items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent-green"
         >
           Voir le projet
           <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -124,10 +131,10 @@ function Thumbnail({ project }) {
 
   // Visuel par défaut quand il n'y a pas encore de capture
   return (
-    <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0f2a20] via-[#161616] to-[#111111] transition-transform duration-500 group-hover:scale-105">
-      <span className="text-3xl font-bold tracking-tight text-white/90">
+    <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sage-light/65 via-surface to-rose-light/65 transition-transform duration-500 group-hover:scale-105">
+      <span className="text-3xl font-bold tracking-tight text-ink">
         {project.title}
-        <span className="text-accent-green">.</span>
+        <span className="text-accent-rose">.</span>
       </span>
     </span>
   );
@@ -139,16 +146,16 @@ function ProjectModal({ project }) {
   return (
     <DialogContent
       showCloseButton={false}
-      overlayClassName="bg-black/80"
-      className="max-h-[90vh] gap-0 overflow-y-auto rounded-none bg-[#161616] p-0 text-white ring-white/10 sm:max-w-4xl"
+      overlayClassName="bg-ink/50 backdrop-blur-xs"
+      className="max-h-[90vh] gap-0 overflow-y-auto rounded-none bg-white p-0 text-ink ring-ink/10 sm:max-w-4xl"
     >
       {/* Vidéo */}
-      <div className="relative aspect-video w-full bg-black">
+      <div className="relative aspect-video w-full bg-surface-alt">
         <ProjectVideo project={project} />
       </div>
 
       <DialogClose
-        className="absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-accent-green"
+        className="absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/85 text-ink shadow-sm transition-colors hover:bg-accent-green hover:text-white"
         aria-label="Fermer"
       >
         <X size={18} />
@@ -157,25 +164,25 @@ function ProjectModal({ project }) {
       {/* Détails */}
       <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-[1fr_220px]">
         <div>
-          <span className="text-xs font-medium uppercase tracking-widest text-accent-green">
+          <span className="text-xs font-medium uppercase tracking-widest text-accent-rose-dark">
             {project.category}
           </span>
-          <DialogTitle className="mt-2 text-2xl font-semibold text-white">
+          <DialogTitle className="mt-2 text-2xl font-semibold text-ink">
             {project.title}
           </DialogTitle>
-          {project.context && <p className="mt-1 text-sm text-white/50">{project.context}</p>}
+          {project.context && <p className="mt-1 text-sm text-ink-soft">{project.context}</p>}
 
-          <DialogDescription className="mt-5 text-sm leading-7 text-white/65">
+          <DialogDescription className="mt-5 text-sm leading-7 text-ink-muted">
             {project.description}
           </DialogDescription>
 
           {project.features?.length > 0 && (
             <>
-              <h4 className="mt-6 text-sm font-semibold text-white">Fonctionnalités</h4>
+              <h4 className="mt-6 text-sm font-semibold text-ink">Fonctionnalités</h4>
               <ul className="mt-3 space-y-2">
                 {project.features.map((f) => (
-                  <li key={f} className="flex gap-2.5 text-sm leading-6 text-white/65">
-                    <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent-green" />
+                  <li key={f} className="flex gap-2.5 text-sm leading-6 text-ink-muted">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-green" />
                     {f}
                   </li>
                 ))}
@@ -184,12 +191,19 @@ function ProjectModal({ project }) {
           )}
         </div>
 
-        <aside className="space-y-6 md:border-l md:border-white/10 md:pl-8">
+        <aside className="space-y-6 md:border-l md:border-ink/10 md:pl-8">
           <div>
-            <h4 className="text-sm font-semibold text-white">Technologies</h4>
+            <h4 className="text-sm font-semibold text-ink">Technologies</h4>
             <div className="mt-3 flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="bg-[#2b2b2b] px-2.5 py-1 text-xs text-white/75">
+              {project.technologies.map((tech, i) => (
+                <span
+                  key={tech}
+                  className={`px-2.5 py-1 text-xs font-medium ${
+                    i % 2 === 0
+                      ? "bg-sage-soft text-accent-green"
+                      : "bg-rose-soft text-accent-rose-dark"
+                  }`}
+                >
                   {tech}
                 </span>
               ))}
@@ -214,7 +228,7 @@ function ProjectModal({ project }) {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-white/20 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-accent-green hover:text-accent-green"
+                  className="inline-flex items-center justify-center gap-2 border border-ink/20 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent-green hover:text-accent-green"
                 >
                   <Code2 size={16} />
                   Code source
@@ -240,8 +254,8 @@ function toEmbedUrl(url) {
 function ProjectVideo({ project }) {
   if (!project.video) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0f2a20] via-[#161616] to-[#111111] text-white/50">
-        <VideoOff size={36} strokeWidth={1.5} />
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-sage-light/60 via-surface to-rose-light/60 text-ink-muted">
+        <VideoOff size={36} strokeWidth={1.5} className="text-accent-green" />
         <p className="text-sm">Vidéo de démonstration bientôt disponible</p>
       </div>
     );

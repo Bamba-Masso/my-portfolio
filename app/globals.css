@@ -8,8 +8,22 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins);
-  --color-accent-green: #10a36e;
-  --color-accent-green-dark: #0c8a5c;
+  /* Palette Vert Sauge & Rose Poudré */
+  --color-accent-green: #64714f;
+  --color-accent-green-dark: #505b3e;
+  --color-sage-light: #b6c1a3;
+  --color-sage-soft: #e9eee2;
+  --color-accent-rose: #b88a86;
+  --color-accent-rose-dark: #946662;
+  --color-rose-light: #d7beba;
+  --color-rose-soft: #f5eae8;
+  --color-surface: #faf8f5;
+  --color-surface-alt: #f3f0eb;
+  --color-surface-footer: #eaede5;
+  --color-surface-muted: #ede9e2;
+  --color-ink: #252a22;
+  --color-ink-muted: #5a6156;
+  --color-ink-soft: #757b70;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

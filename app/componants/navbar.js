@@ -25,7 +25,7 @@ export default function NavBar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "bg-[#111111]/90 backdrop-blur-md shadow-lg shadow-black/30"
+          ? "border-b border-ink/8 bg-surface/90 backdrop-blur-md shadow-sm shadow-ink/5"
           : "bg-transparent"
       }`}
     >
@@ -34,7 +34,7 @@ export default function NavBar() {
         <a
           href="#home"
           onClick={() => handleClick("#home")}
-          className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-white"
+          className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent-green text-lg font-bold text-white">
             {profile.firstName.charAt(0)}
@@ -51,8 +51,8 @@ export default function NavBar() {
                 onClick={() => handleClick(link.href)}
                 className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:bg-accent-green after:transition-all after:duration-300 ${
                   active === link.href
-                    ? "text-white after:w-full"
-                    : "text-white/70 after:w-0 hover:text-white hover:after:w-full"
+                    ? "text-ink after:w-full"
+                    : "text-ink-muted after:w-0 hover:text-ink hover:after:w-full"
                 }`}
               >
                 {link.label}
@@ -65,7 +65,7 @@ export default function NavBar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-white md:hidden"
+          className="text-ink md:hidden"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
         >
@@ -87,8 +87,8 @@ export default function NavBar() {
                 onClick={() => handleClick(link.href)}
                 className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                   active === link.href
-                    ? "bg-accent-green/10 text-accent-green"
-                    : "text-white/80 hover:bg-white/5 hover:text-white"
+                    ? "bg-sage-soft text-accent-green"
+                    : "text-ink-muted hover:bg-rose-soft/60 hover:text-ink"
                 }`}
               >
                 {link.label}
