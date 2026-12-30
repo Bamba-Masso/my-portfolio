@@ -50,8 +50,7 @@ export const services = [
   },
 ];
 
-// Section "Parcours" : chaque onglet contient une ou deux colonnes de cartes.
-// badge = petite étiquette en haut à droite de la carte (date, statut...).
+
 export const resume = {
   subtitle: "Formations · Expériences · Certificats",
   tabs: [
@@ -219,20 +218,98 @@ export const resume = {
 // - github / demo : liens facultatifs (laisse "" si le projet n'est pas en ligne)
 export const projects = [
   {
-    title: "GetMarket",
+    title: "ORAGON CONSULTING",
+    category: "Web",
+    context: "Projet d'un cabinet comptable",
+    summary: ".",
+    description:
+      "",
+    features: [
+      "",
+      "",
+      "",
+    ],
+    technologies: ["Laravel", "JavaScript", "Tailwind CSS"],
+    image: "/medias/images/Oragon-consulting.png",
+    video: "/medias/videos/Oragon-consulting.mp4",
+    Lien: "https://oragon-consulting.educbarri.com/cabinet/users",
+
+  },
+
+  {
+    title: "Assursuite",
+    category: "Web",
+    context: "Projet en entreprise · Assurland Côte d'Ivoire",
+    summary:
+      "Plateforme moderne de distribution et de souscription de produits d'assurance en ligne.",
+    description:
+      "Assursuite est une plateforme numérique de distribution et de vente de produits d'assurance en ligne en Côte d'Ivoire (automobile, moto, voyage, habitation, responsabilité civile, etc.). Dans le cadre de mon expérience en entreprise chez Assurland Côte d'Ivoire, j'ai contribué au développement de l'architecture serveur et des API REST permettant d'alimenter les différents espaces et parcours de la plateforme.",
+    features: [
+      "Souscription et devis de produits d'assurance en ligne",
+      "Vérification d'attestations d'assurance",
+      "Paiement en ligne via Mobile Money (Wave, Orange Money, MTN)",
+      "Espaces dédiés (Assuré, Distributeur, Collaborateur)",
+      "Développement des API REST backend pour le front-end",
+    ],
+    technologies: ["Laravel", "Angular"],
+    image: "/medias/images/Assursuite.png",
+    video: "/medias/videos/Assursuite.mp4",
+    github: "",
+    demo: "https://ci.v4.assursuite.com/",
+  },
+
+  {
+    title: "PHARMA",
+    category: "Web",
+    context: "Application de gestion de pharmacie",
+    summary:
+      "Application web de gestion des stocks de médicaments permettant le suivi complet de l'inventaire.",
+    description:
+      "Pharma est une application web développée avec Symfony et Tailwind CSS pour faciliter la gestion des stocks de médicaments. Elle permet d'ajouter, d'importer, de modifier et de supprimer les produits de manière simple et rapide.",
+    features: [
+      "Ajout, modification et suppression de médicaments",
+      "Importation de médicaments pour la mise à jour du stock",
+      "Gestion et suivi centralisé des stocks",
+    ],
+    technologies: ["Symfony", "Tailwind CSS"],
+    image: "/medias/images/Pharma.png",
+    video: "/medias/videos/Pharma.mp4",
+    github: "",
+    demo: "",
+  },
+
+  {
+    title: "MY SHOP",
     category: "Web",
     context: "Projet de groupe · Formation We.Code",
-    summary: "Plateforme de publication d'articles avec gestion complète des contenus.",
+    summary:
+      "Projet web réalisé en équipe en PHP natif dans le cadre de la formation We.Code.",
     description:
-      "GetMarket est un site de publication d'articles réalisé en équipe pendant la formation We.Code. J'ai pris en charge toute la partie utilisateur : de l'authentification à la gestion des articles, en passant par la validation des données.",
+      "My Shop est un projet de groupe réalisé au cours de la formation We.Code (Epitech) avec PHP natif. Il nous a permis de consolider les bases du développement web côté serveur, le travail collaboratif en équipe et la structuration d'une application sans framework.",
+    features: [],
+    technologies: ["PHP"],
+    image: "/medias/images/MyShop.png",
+    video: "/medias/videos/Myshop.mp4",
+    github: "",
+    demo: "",
+  },
+
+  {
+    title: "FREEAD",
+    category: "Web",
+    context: "Projet de groupe · Formation We.Code",
+    summary:
+      "Plateforme de publication d'articles réalisée en équipe lors de la formation We.Code.",
+    description:
+      "Freead est une plateforme de publication d'articles réalisée en groupe au cours de la formation We.Code (Epitech). Elle permet de publier et de gérer des articles avec authentification des utilisateurs et validation des données côté serveur.",
     features: [
       "Ajout, modification et suppression d'articles",
       "Authentification des utilisateurs",
       "Validation des données côté serveur",
     ],
     technologies: ["Laravel", "JavaScript", "Tailwind CSS"],
-    image: null,
-    video: "",
+    image: "/medias/images/Freead.png",
+    video: "/medias/videos/Freead.mp4",
     github: "",
     demo: "",
   },

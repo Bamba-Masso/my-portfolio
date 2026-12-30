@@ -143,6 +143,8 @@ function Thumbnail({ project }) {
 /* ---------- Modale ---------- */
 
 function ProjectModal({ project }) {
+  const features = project.features?.filter((f) => f?.trim()) ?? [];
+
   return (
     <DialogContent
       showCloseButton={false}
@@ -176,12 +178,12 @@ function ProjectModal({ project }) {
             {project.description}
           </DialogDescription>
 
-          {project.features?.length > 0 && (
+          {features.length > 0 && (
             <>
               <h4 className="mt-6 text-sm font-semibold text-ink">Fonctionnalités</h4>
               <ul className="mt-3 space-y-2">
-                {project.features.map((f) => (
-                  <li key={f} className="flex gap-2.5 text-sm leading-6 text-ink-muted">
+                {features.map((f, i) => (
+                  <li key={`${f}-${i}`} className="flex gap-2.5 text-sm leading-6 text-ink-muted">
                     <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-green" />
                     {f}
                   </li>
